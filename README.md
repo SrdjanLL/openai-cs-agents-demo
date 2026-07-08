@@ -16,23 +16,28 @@ It is composed of two parts:
 
 ## How to use
 
-### Setting your OpenAI API key
+### Setting your API key
 
-You can set your OpenAI API key in your environment variables by running the following command in your terminal:
+The backend reads `OPENAI_API_KEY` and `OPENAI_BASE_URL` from the environment (or a `.env` file in the `python-backend` folder). You can use OpenAI directly or any OpenAI-compatible provider such as [OpenRouter](https://openrouter.ai).
 
-```bash
-export OPENAI_API_KEY=your_api_key
-```
-
-You can also follow [these instructions](https://platform.openai.com/docs/libraries#create-and-export-an-api-key) to set your OpenAI key at a global level.
-
-Alternatively, you can set the `OPENAI_API_KEY` environment variable in an `.env` file at the root of the `python-backend` folder. You will need to install the `python-dotenv` package to load the environment variables from the `.env` file. And then, add these lines of code to your app:
+#### Using OpenAI directly
 
 ```bash
-from dotenv import load_dotenv
-
-load_dotenv()
+export OPENAI_API_KEY=sk-...
 ```
+
+#### Using OpenRouter (or another OpenAI-compatible provider)
+
+```bash
+export OPENAI_API_KEY=sk-or-v1-...            # your OpenRouter key
+export OPENAI_BASE_URL=https://openrouter.ai/api/v1
+export AGENT_MODEL=openai/gpt-4o              # OpenRouter vendor/model slug
+export GUARDRAIL_MODEL=openai/gpt-4o-mini     # must support structured outputs
+```
+
+You can also place these in `python-backend/.env` (see `.env.example` for a template). The backend loads this file automatically via `python-dotenv`.
+
+> **Note:** The guardrail agents rely on structured outputs (JSON-schema `response_format`). Make sure the model you choose for `GUARDRAIL_MODEL` supports this feature.
 
 ### Install dependencies
 

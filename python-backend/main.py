@@ -7,8 +7,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+from model_config import configure_models  # noqa: E402
 from telemetry import configure_telemetry  # noqa: E402
 
+configure_models()
 configure_telemetry()
 
 from chatkit.server import StreamingResult  # noqa: E402

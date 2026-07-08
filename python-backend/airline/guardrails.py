@@ -1,5 +1,7 @@
 from __future__ import annotations as _annotations
 
+import os
+
 from pydantic import BaseModel
 
 from agents import (
@@ -11,7 +13,7 @@ from agents import (
     input_guardrail,
 )
 
-GUARDRAIL_MODEL = "gpt-4.1-mini"
+GUARDRAIL_MODEL = os.getenv("GUARDRAIL_MODEL", "openai/gpt-4o-mini")
 
 
 class RelevanceOutput(BaseModel):
