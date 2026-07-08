@@ -1,5 +1,6 @@
 from __future__ import annotations as _annotations
 
+import os
 import random
 import string
 
@@ -22,7 +23,7 @@ from .tools import (
     update_seat,
 )
 
-MODEL = "gpt-5.2"
+MODEL = os.getenv("AGENT_MODEL", "openai/gpt-4o")
 
 
 def seat_services_instructions(

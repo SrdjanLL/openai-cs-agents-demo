@@ -1,15 +1,24 @@
 from __future__ import annotations as _annotations
 
 import json
-import os
 from typing import Any, Dict
 
-from chatkit.server import StreamingResult
-from fastapi import Depends, FastAPI, Query, Request
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response, StreamingResponse
+from dotenv import load_dotenv
 
-from airline.agents import (
+load_dotenv()
+
+from model_config import configure_models  # noqa: E402
+from telemetry import configure_telemetry  # noqa: E402
+
+configure_models()
+configure_telemetry()
+
+from chatkit.server import StreamingResult  # noqa: E402
+from fastapi import Depends, FastAPI, Query, Request  # noqa: E402
+from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
+from fastapi.responses import Response, StreamingResponse  # noqa: E402
+
+from airline.agents import (  # noqa: E402
     booking_cancellation_agent,
     faq_agent,
     flight_information_agent,
@@ -17,18 +26,15 @@ from airline.agents import (
     seat_special_services_agent,
     triage_agent,
 )
-from airline.context import (
+from airline.context import (  # noqa: E402
     AirlineAgentChatContext,
     AirlineAgentContext,
     create_initial_context,
     public_context,
 )
-from server import AirlineServer
+from server import AirlineServer  # noqa: E402
 
 app = FastAPI()
-
-# Disable tracing for zero data retention orgs
-os.environ.setdefault("OPENAI_TRACING_DISABLED", "1")
 
 # CORS configuration (adjust as needed for deployment)
 app.add_middleware(

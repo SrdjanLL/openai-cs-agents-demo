@@ -47,6 +47,7 @@ from airline.agents import (
     triage_agent,
 )
 from memory_store import MemoryStore
+from model_config import sanitize_input_items
 
 
 class AgentEvent(BaseModel):
@@ -338,7 +339,7 @@ class AirlineServer(ChatKitServer[dict[str, Any]]):
         try:
             result = Runner.run_streamed(
                 _get_agent_by_name(state.current_agent_name),
-                state.input_items,
+                sanitize_input_items(state.input_items),
                 context=chat_context,
             )
             async for event in stream_agent_response(chat_context, result):
